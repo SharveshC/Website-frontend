@@ -14,9 +14,10 @@ export default async function EventsPage() {
   // Server-side fetch (no UI or style changes)
   try {
     const res = await api.get("/events");
-    initialEvents = res.data || [];
+    initialEvents = Array.isArray(res.data) ? res.data : [];
   } catch (error) {
     console.error("Failed to fetch events:", error);
+    initialEvents = [];
   }
 
   return (

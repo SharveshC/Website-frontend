@@ -223,15 +223,18 @@ export default function Team() {
                                 <div className="relative mb-4">
                                   <div className="absolute -inset-2 bg-gradient-to-r from-primary/30 to-blue-400/30 rounded-full blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                                   <Avatar className="h-20 w-20 relative ring-2 ring-primary/20 group-hover:ring-primary/40 transition-all duration-300">
-                                    <AvatarImage 
-                                      src={member.image} 
-                                      alt={member.name}
-                                      fallback={
-                                        <AvatarFallback className="bg-gradient-to-r from-primary to-blue-500 text-white font-semibold">
-                                          {member.name?.split(" ").map((n: string) => n[0]).join("")}
-                                        </AvatarFallback>
-                                      }
-                                    />
+                                    {member.image ? (
+                                      <AvatarImage 
+                                        src={member.image} 
+                                        alt={member.name}
+                                        className="object-cover"
+                                        onError={(e) => {
+                                          // If image fails to load, set the src to empty to trigger the fallback
+                                          const target = e.target as HTMLImageElement;
+                                          target.src = '';
+                                        }}
+                                      />
+                                    ) : null}
                                     <AvatarFallback className="bg-gradient-to-r from-primary to-blue-500 text-white font-semibold">
                                       {member.name?.split(" ").map((n: string) => n[0]).join("")}
                                     </AvatarFallback>

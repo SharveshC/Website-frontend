@@ -137,8 +137,17 @@ export default function AdminDashboard() {
   }, [selected]);
   
   const fetchEvents = async () => {
-    const res = await api.get("/events");
-    setEvents(res.data);
+    try {
+      const res = await api.get("/events");
+      setEvents(Array.isArray(res.data) ? res.data : []);
+    } catch (error) {
+      console.error("Error fetching events:", error);
+      toast({
+        title: "Error",
+        description: "Failed to fetch events",
+        variant: "destructive",
+      });
+    }
   };
   const fetchProjects = async () => {
     const res = await api.get("/projects");

@@ -90,10 +90,10 @@ export default function Events({
       setError("");
 
       try {
-        // ⚠️ Make sure this matches your backend route, often `/api/events`
+        // Match the backend route exactly
         const res = await api.get("/events");
         if (!cancelled) {
-          setEvents(res.data || []);
+          setEvents(Array.isArray(res.data) ? res.data : []);
         }
       } catch (err) {
         console.error("Error loading events:", err);
